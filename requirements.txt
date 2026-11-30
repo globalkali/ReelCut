@@ -1,0 +1,9 @@
+# Install with:  pip install -r requirements.txt
+scenedetect
+numpy
+auto-editor
+fastapi
+uvicorn
+httpx
+yt-dlp[default]
+pytest
