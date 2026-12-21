@@ -1,5 +1,5 @@
-from clipper.models import Word
-from clipper.picker import build_sentences, pick_clips, pick_with_candidates
+from reelcut.models import Word
+from reelcut.selection.picker import build_sentences, pick_clips, pick_with_candidates
 
 
 def talk(sentences, start=0.0, word_len=0.4, pause=0.0):

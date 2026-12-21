@@ -1,5 +1,7 @@
 # Python
 .venv/
+build/
+dist/
 venv/
 __pycache__/
 *.pyc
@@ -10,7 +12,7 @@ __pycache__/
 node_modules/
 web/dist/
 # Remotion gets a fresh public folder per render; this one is unused
-remotion/public/
+reelcut/captions/remotion/public/
 
 # Secrets and local settings (contain API keys)
 .env
@@ -23,8 +25,8 @@ settings.json
 # Generated clips and personal media
 clips/
 test media/
-music/*
-!music/README.md
+library/*
+!library/README.md
 _clipper_tmp/
 _clipper_work/
 *.log

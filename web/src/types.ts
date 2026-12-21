@@ -220,25 +220,38 @@ export const DEFAULT_SETTINGS: ProjectSettings = {
   sfx: false,
 };
 
+export type TranscriptionProvider = 'deepgram' | 'elevenlabs' | 'groq';
+
 export interface AppSettings {
-  transcription_provider: 'deepgram' | 'groq';
+  transcription_provider: TranscriptionProvider;
   has_deepgram: boolean;
   deepgram_masked: string;
+  has_elevenlabs: boolean;
+  elevenlabs_masked: string;
   has_groq: boolean;
   groq_masked: string;
   has_gemini: boolean;
   gemini_masked: string;
   deepgram_model: string;
+  elevenlabs_model: string;
   groq_model: string;
 }
 
 export interface SettingsUpdatePayload {
-  transcription_provider?: 'deepgram' | 'groq';
+  transcription_provider?: TranscriptionProvider;
   deepgram_api_key?: string;
+  elevenlabs_api_key?: string;
   groq_api_key?: string;
   gemini_api_key?: string;
   deepgram_model?: string;
+  elevenlabs_model?: string;
   groq_model?: string;
+}
+
+export interface DetectKeyResponse {
+  provider: TranscriptionProvider | null;
+  ok: boolean;
+  message: string;
 }
 
 export interface TestKeyResponse {

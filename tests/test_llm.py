@@ -1,11 +1,10 @@
-import pytest
-from clipper.llm import (
+from reelcut.selection.llm import (
     build_evaluation_prompt,
     format_candidate_block,
     hybrid_pick_and_enrich,
     transcript_hash,
 )
-from clipper.models import Sentence, Word
+from reelcut.models import Sentence, Word
 
 
 def test_transcript_hash_is_deterministic():
@@ -55,7 +54,7 @@ def test_hybrid_pick_falls_back_gracefully_without_key():
 
 
 def test_hybrid_pick_tightens_boundaries_with_mock_ai(monkeypatch):
-    import clipper.llm as llm_mod
+    import reelcut.selection.llm as llm_mod
 
     words = []
     t = 0.0
@@ -119,7 +118,7 @@ def _long_transcript(n_sentences=60, words_per=12):
 
 
 def test_ai_candidates_are_non_overlapping_and_enough_for_count(monkeypatch):
-    import clipper.llm as llm_mod
+    import reelcut.selection.llm as llm_mod
 
     seen = {}
 
@@ -138,8 +137,8 @@ def test_ai_candidates_are_non_overlapping_and_enough_for_count(monkeypatch):
 
 
 def test_ai_failure_falls_back_to_plain_heuristic_result(monkeypatch):
-    import clipper.llm as llm_mod
-    from clipper.picker import pick_with_candidates
+    import reelcut.selection.llm as llm_mod
+    from reelcut.selection.picker import pick_with_candidates
 
     monkeypatch.setattr(llm_mod, "evaluate_with_gemini", lambda *a, **k: None)
     words = _long_transcript()
@@ -150,7 +149,7 @@ def test_ai_failure_falls_back_to_plain_heuristic_result(monkeypatch):
 
 
 def test_cache_is_not_reused_for_different_candidate_lists(monkeypatch, tmp_path):
-    import clipper.llm as llm_mod
+    import reelcut.selection.llm as llm_mod
 
     calls = []
 
@@ -169,7 +168,7 @@ def test_cache_is_not_reused_for_different_candidate_lists(monkeypatch, tmp_path
 
 
 def test_parse_evaluations_is_defensive():
-    from clipper.llm import parse_evaluations
+    from reelcut.selection.llm import parse_evaluations
 
     text = """```json
     {"evaluations": [

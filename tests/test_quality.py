@@ -1,5 +1,5 @@
-from clipper.models import Word
-from clipper.quality import (
+from reelcut.models import Word
+from reelcut.quality import (
     caption_rect,
     evaluate,
     face_overlap_share,

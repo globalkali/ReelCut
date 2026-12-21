@@ -1,5 +1,5 @@
-from clipper.models import Word
-from clipper.speakers import (
+from reelcut.models import Word
+from reelcut.framing.speakers import (
     FaceObs,
     FrameSample,
     active_segments,

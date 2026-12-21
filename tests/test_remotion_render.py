@@ -1,7 +1,7 @@
 import pytest
 
-from clipper.models import Word
-from clipper.remotion_render import build_props, render
+from reelcut.models import Word
+from reelcut.captions.remotion_render import build_props, render
 
 
 def test_props_carry_video_timing_and_chunks():
@@ -24,7 +24,7 @@ def test_render_without_node_modules_explains_the_fix(tmp_path):
 
 
 def test_font_files_for_style(tmp_path):
-    from clipper.remotion_render import font_files_for
+    from reelcut.captions.remotion_render import font_files_for
 
     (tmp_path / "BebasNeue-400.ttf").write_bytes(b"x")
     (tmp_path / "Poppins-700.ttf").write_bytes(b"x")

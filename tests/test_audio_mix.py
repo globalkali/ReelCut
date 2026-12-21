@@ -3,15 +3,15 @@ import subprocess
 
 import pytest
 
-from clipper.audio_mix import (
-    SFX_DIR,
+from reelcut.audio.mix import (
     finish_audio,
     list_music,
     mix_filter,
     pick_music,
     sfx_cues,
 )
-from clipper.ffmpeg_cmds import measure_loudness, probe_duration
+from reelcut.paths import BUNDLED_SFX_DIR as SFX_DIR
+from reelcut.media.ffmpeg import measure_loudness, probe_duration
 
 
 def test_pick_music_off_auto_and_named(tmp_path):
@@ -29,8 +29,9 @@ def test_pick_music_off_auto_and_named(tmp_path):
     assert pick_music("auto", 0, tmp_path / "empty") is None
 
 
-def test_sfx_cues_whoosh_on_zooms_pop_otherwise():
-    cues = sfx_cues([(5.0, True), (12.0, False), [0.01, False]])
+def test_sfx_cues_whoosh_on_zooms_pop_otherwise(tmp_path):
+    # An empty pack: the built-in whoosh and pop are used.
+    cues = sfx_cues([(5.0, True), (12.0, False), [0.01, False]], library_dir=tmp_path)
     names = [p.name for _, p, _ in cues]
     assert names == ["whoosh.wav", "pop.wav", "pop.wav"]
     assert cues[0][0] < 5.0                     # whoosh leads into the zoom
@@ -78,3 +79,17 @@ def test_finish_audio_mixes_music_and_effects(tmp_path):
 
 def test_bundled_sound_effects_exist():
     assert (SFX_DIR / "whoosh.wav").is_file() and (SFX_DIR / "pop.wav").is_file()
+
+
+def test_sfx_cues_use_your_pack_and_stay_the_same_per_clip(tmp_path):
+    for cat, names in {"whoosh": ["a.wav", "b.wav", "c.mp3"], "pop": ["p.wav"]}.items():
+        (tmp_path / cat).mkdir()
+        for n in names:
+            (tmp_path / cat / n).write_bytes(b"x")
+    moments = [(3.0, True), (6.0, True), (9.0, False)]
+    cues = sfx_cues(moments, seed="proj:4", library_dir=tmp_path)
+    assert [p.parent.name for _, p, _ in cues] == ["whoosh", "whoosh", "pop"]
+    assert cues[0][1] == cues[1][1]                                    # one sound per clip
+    assert sfx_cues(moments, seed="proj:4", library_dir=tmp_path) == cues   # stable between renders
+    picked = {sfx_cues(moments, seed=f"proj:{i}", library_dir=tmp_path)[0][1].name for i in range(20)}
+    assert len(picked) > 1                                             # clips get some variety

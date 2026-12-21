@@ -6,10 +6,14 @@ import sys
 import pytest
 from fastapi.testclient import TestClient
 
-from clipper import download, server, worker
-from clipper.download import LinkError, is_link, link_info
-from clipper.projects import create_link_project, load_project
-from clipper.server import create_app
+from reelcut.media import download
+
+from reelcut.server import app as server
+
+from reelcut.server import worker
+from reelcut.media.download import LinkError, is_link, link_info
+from reelcut.server.projects import create_link_project, load_project
+from reelcut.server.app import create_app
 
 
 class FakeYDL:

@@ -3,9 +3,9 @@ import subprocess
 
 import pytest
 
-from clipper.energy import EnergyProfile, cached_loudness_curve, loudness_curve
-from clipper.models import Word
-from clipper.picker import pick_with_candidates
+from reelcut.media.energy import EnergyProfile, cached_loudness_curve, loudness_curve
+from reelcut.models import Word
+from reelcut.selection.picker import pick_with_candidates
 
 # 60 s of "speech" at -30 dB, a lively stretch at -22 dB (seconds 40-49), silence 20-24.
 CURVE = [-30.0] * 20 + [-80.0] * 5 + [-30.0] * 15 + [-22.0] * 10 + [-30.0] * 10

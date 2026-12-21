@@ -1,6 +1,6 @@
-from clipper.ffmpeg_cmds import layout_filter
-from clipper.models import Word
-from clipper.punchin import add_punch_ins, punch_in_ranges
+from reelcut.media.ffmpeg import layout_filter
+from reelcut.models import Word
+from reelcut.framing.punchin import add_punch_ins, punch_in_ranges
 
 
 def _sentences(start, n, length=3.0):

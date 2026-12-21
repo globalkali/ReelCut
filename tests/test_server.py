@@ -7,7 +7,7 @@ import time
 import pytest
 from fastapi.testclient import TestClient
 
-from clipper.server import create_app
+from reelcut.server.app import create_app
 
 
 def _make_av_video(path):
@@ -110,7 +110,7 @@ def test_job_queue_sse_progress_and_cancel(tmp_path):
     worker_script.write_text(
         "import json, sys, time\n"
         "mode = json.loads(sys.argv[3]).get('mode', 'ok')\n"
-        "def emit(t, **d): print('__CLIPPER_EVENT__:' + json.dumps({'type': t, **d}), flush=True)\n"
+        "def emit(t, **d): print('__REELCUT_EVENT__:' + json.dumps({'type': t, **d}), flush=True)\n"
         "emit('progress', stage='transcribing', percent=50, message='Halfway')\n"
         "if mode == 'slow':\n"
         "    time.sleep(10)\n"
@@ -236,7 +236,7 @@ def test_phase2_transcript_manual_clip_edit_and_single_clip_rerender(tmp_path):
 
 
 def test_pick_file_endpoint_returns_selected_path(tmp_path, monkeypatch):
-    import clipper.server as srv
+    import reelcut.server.app as srv
 
     monkeypatch.setattr(srv, "pick_video_file", lambda initial_path=None: r"E:\videos\clip.mp4")
     app = create_app(clips_root=tmp_path)
@@ -275,15 +275,15 @@ def test_upload_project_streams_video_and_creates_project(tmp_path, monkeypatch)
 
 
 def test_worker_run_pipeline_job_succeeds_without_name_errors(tmp_path, monkeypatch):
-    import clipper.worker as worker_mod
-    from clipper.models import Clip, Word
-    from clipper.projects import create_project
+    import reelcut.server.worker as worker_mod
+    from reelcut.models import Word
+    from reelcut.server.projects import create_project
 
     clips_dir = tmp_path / "clips"
     src = tmp_path / "dummy.mp4"
     src.write_bytes(b"dummy video content")
 
-    import clipper.projects as proj_mod
+    import reelcut.server.projects as proj_mod
     monkeypatch.setattr(proj_mod, "has_audio", lambda p: True)
     monkeypatch.setattr(proj_mod, "probe_duration", lambda p: 60.0)
     monkeypatch.setattr(proj_mod, "make_thumbnail", lambda v, d, **kw: True)
@@ -302,7 +302,7 @@ def test_worker_run_pipeline_job_succeeds_without_name_errors(tmp_path, monkeypa
     monkeypatch.setattr(worker_mod, "transcribe_video", mock_transcribe)
 
     # Mock cut_clip and caption_clip so no real FFmpeg is needed
-    from clipper.pipeline import CutResult
+    from reelcut.pipeline import CutResult
     def mock_cut(*args, **kwargs):
         return CutResult(
             video_path=src,
@@ -326,17 +326,17 @@ def test_worker_run_pipeline_job_succeeds_without_name_errors(tmp_path, monkeypa
 
 
 def test_worker_emit_handles_both_dict_and_kwargs(capsys):
-    import clipper.worker as worker_mod
+    import reelcut.server.worker as worker_mod
 
     # Positional dict (as called by pipeline.py / llm.py on_event)
     worker_mod.emit("test_event", {"foo": "bar", "count": 42})
     captured = capsys.readouterr().out
-    assert '__CLIPPER_EVENT__:{"type": "test_event", "foo": "bar", "count": 42}' in captured
+    assert '__REELCUT_EVENT__:{"type": "test_event", "foo": "bar", "count": 42}' in captured
 
     # Kwargs (as called by progress or emit("log", line="..."))
     worker_mod.emit("log", line="hello world")
     captured = capsys.readouterr().out
-    assert '__CLIPPER_EVENT__:{"type": "log", "line": "hello world"}' in captured
+    assert '__REELCUT_EVENT__:{"type": "log", "line": "hello world"}' in captured
 
     # Both combined
     worker_mod.emit("mixed", {"extra": 1}, line="msg")

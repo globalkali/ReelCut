@@ -1,5 +1,5 @@
-from clipper.cli import _cache_key, _load_cached_transcript, _save_transcript
-from clipper.models import Word
+from reelcut.cli import _cache_key, _load_cached_transcript, _save_transcript
+from reelcut.models import Word
 
 
 def make_video(tmp_path):

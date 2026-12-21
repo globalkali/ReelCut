@@ -3,7 +3,7 @@ import subprocess
 
 import pytest
 
-from clipper.scenes import detect_cuts, snap_to_cuts
+from reelcut.media.scenes import detect_cuts, snap_to_cuts
 
 
 @pytest.mark.skipif(shutil.which("ffmpeg") is None, reason="needs ffmpeg")

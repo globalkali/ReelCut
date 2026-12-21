@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reelcut"
+version = "1.0.0"
+description = "Turn one long video into short, vertical clips with word-by-word captions."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.12"
+dependencies = [
+    "scenedetect",
+    "numpy",
+    "auto-editor",
+    "fastapi",
+    "uvicorn",
+    "httpx",
+    "yt-dlp[default]",
+]
+
+[project.optional-dependencies]
+dev = ["pytest", "pyflakes"]
+
+[project.scripts]
+reelcut = "reelcut.cli:main"
+reelcut-dashboard = "reelcut.server.app:main"
+
+[project.urls]
+Homepage = "https://github.com/globalkali/ReelCut"
+
+[tool.setuptools.packages.find]
+include = ["reelcut*"]
+
+[tool.setuptools.package-data]
+reelcut = ["assets/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

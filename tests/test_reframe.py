@@ -3,7 +3,7 @@ import subprocess
 
 import pytest
 
-from clipper.reframe import (
+from reelcut.framing.reframe import (
     crop_x_expression,
     pick_face_x,
     shot_ranges,
@@ -96,10 +96,10 @@ def test_smart_crop_expr_skips_already_vertical_video(tmp_path):
 
 # --- speaker-aware framing -------------------------------------------------
 
-from clipper.ffmpeg_cmds import split_filter, split_heights  # noqa: E402
-from clipper.reframe import ShotPlan, choose_layout, output_faces, plan_shots, single_segments  # noqa: E402
-from clipper.silence import remap_times_through_cuts  # noqa: E402
-from clipper.speakers import FaceObs, FrameSample  # noqa: E402
+from reelcut.media.ffmpeg import split_filter, split_heights  # noqa: E402
+from reelcut.framing.reframe import ShotPlan, choose_layout, output_faces, plan_shots, single_segments  # noqa: E402
+from reelcut.media.silence import remap_times_through_cuts  # noqa: E402
+from reelcut.framing.speakers import FaceObs, FrameSample  # noqa: E402
 
 CROP_916 = (1080 / 1920) / (16 / 9)  # 0.316 of a 16:9 source
 
@@ -207,7 +207,7 @@ def test_two_shot_pairs_faces_that_share_the_screen():
     assert any(abs(t.cx - 0.77) < 0.01 for t in plan.tracks)   # the steady right person is in the pair
 
 
-from clipper.reframe import find_seam, panel_regions  # noqa: E402
+from reelcut.framing.reframe import find_seam, panel_regions  # noqa: E402
 
 import numpy as np  # noqa: E402
 

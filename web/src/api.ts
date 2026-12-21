@@ -8,6 +8,7 @@ import type {
   ProjectSettings,
   SettingsUpdatePayload,
   StorageInfo,
+  DetectKeyResponse,
   TestKeyResponse,
   TranscriptResponse,
 } from './types';
@@ -173,6 +174,12 @@ export const api = {
     request<TestKeyResponse>('/api/settings/test', {
       method: 'POST',
       body: JSON.stringify({ provider, api_key: apiKey }),
+    }),
+  /** Which company a transcription key belongs to (Deepgram, ElevenLabs or Groq), tested live. */
+  detectKey: (apiKey: string) =>
+    request<DetectKeyResponse>('/api/settings/detect-key', {
+      method: 'POST',
+      body: JSON.stringify({ api_key: apiKey }),
     }),
 };
 

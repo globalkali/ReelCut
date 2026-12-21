@@ -1,4 +1,4 @@
-/** Client-side mirror of `clipper/captions.py` so the in-page preview matches FFmpeg closely. */
+/** Client-side mirror of `reelcut/captions/ass.py` so the in-page preview matches FFmpeg closely. */
 
 export interface TimedWord {
   index: number;

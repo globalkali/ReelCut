@@ -65,7 +65,7 @@ export default function App() {
             <span className="brand-mark">
               <Scissors size={14} strokeWidth={2.5} />
             </span>
-            CLIPPER
+            REELCUT
           </button>
 
           <nav className="nav-links">
@@ -114,14 +114,14 @@ export default function App() {
             className="nav-btn"
             style={{
               position: 'relative',
-              border: !settings?.has_deepgram && !settings?.has_groq ? '1px solid rgba(255, 75, 75, 0.4)' : undefined,
+              border: !settings?.has_deepgram && !settings?.has_elevenlabs && !settings?.has_groq ? '1px solid rgba(255, 75, 75, 0.4)' : undefined,
             }}
             onClick={() => setShowSettings(true)}
             title="Configure Cloud APIs & Settings"
           >
             <Settings size={14} />
             <span>Settings</span>
-            {!settings?.has_deepgram && !settings?.has_groq && (
+            {!settings?.has_deepgram && !settings?.has_elevenlabs && !settings?.has_groq && (
               <span
                 style={{
                   fontSize: 10,

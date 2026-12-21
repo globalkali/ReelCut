@@ -2,7 +2,7 @@ from pathlib import Path
 
 import pytest
 
-from clipper.ffmpeg_cmds import burn_cmd, cut_cmd, layout_filter
+from reelcut.media.ffmpeg import burn_cmd, cut_cmd, layout_filter
 
 
 def test_crop_filter_exact_size():
@@ -56,7 +56,7 @@ def test_smart_layout_uses_dynamic_crop_x_expression():
 
 
 def test_level_audio_uses_linear_loudnorm_when_peaks_allow(monkeypatch):
-    from clipper import ffmpeg_cmds
+    from reelcut.media import ffmpeg as ffmpeg_cmds
 
     monkeypatch.setattr(ffmpeg_cmds, "measure_loudness", lambda *a, **k: {
         "input_i": "-20.0", "input_tp": "-9.0", "input_lra": "5.0",
@@ -66,7 +66,7 @@ def test_level_audio_uses_linear_loudnorm_when_peaks_allow(monkeypatch):
 
 
 def test_level_audio_limits_peaky_audio_and_corrects_gain(monkeypatch):
-    from clipper import ffmpeg_cmds
+    from reelcut.media import ffmpeg as ffmpeg_cmds
 
     calls = []
 
@@ -85,7 +85,7 @@ def test_level_audio_limits_peaky_audio_and_corrects_gain(monkeypatch):
 
 
 def test_level_audio_falls_back_when_unmeasurable(monkeypatch):
-    from clipper import ffmpeg_cmds
+    from reelcut.media import ffmpeg as ffmpeg_cmds
 
     monkeypatch.setattr(ffmpeg_cmds, "measure_loudness", lambda *a, **k: None)
     assert ffmpeg_cmds.level_audio_filter(Path("x.mp4")) == ffmpeg_cmds.LOUDNORM

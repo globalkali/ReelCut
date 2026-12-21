@@ -1,7 +1,7 @@
 import re
 
-from clipper.captions import ass_time, build_ass, chunk_words, timed_chunks
-from clipper.models import Word
+from reelcut.captions.ass import ass_time, build_ass, chunk_words, timed_chunks
+from reelcut.models import Word
 
 
 def timed(tokens, start=0.0, word_len=0.3):
@@ -126,7 +126,7 @@ def test_trailing_comma_and_period_stripped_but_question_kept():
 
 
 def test_preferred_renderer():
-    from clipper.captions import preferred_renderer
+    from reelcut.captions.ass import preferred_renderer
 
     assert preferred_renderer(None) == "ffmpeg"
     assert preferred_renderer({"highlight_type": "color"}) == "ffmpeg"
@@ -151,7 +151,7 @@ def _style_line(ass):
 
 
 def test_grouping_matches_dashboard_preview():
-    from clipper.captions import caption_grouping
+    from reelcut.captions.ass import caption_grouping
 
     assert caption_grouping({}) == (3, 10)
     assert caption_grouping({"characters": 18, "words_per_caption": 2}) == (6, 18)
@@ -167,7 +167,7 @@ def test_caption_anchor_matches_preview_layout():
 
 
 def test_font_size_is_relative_to_short_side():
-    from clipper.captions import ass_size_factor
+    from reelcut.captions.ass import ass_size_factor
 
     portrait = _style_line(build_ass(timed(["a"]), width=1080, height=1920, style={"font": "NoSuchFont"}))
     landscape = _style_line(build_ass(timed(["a"]), width=1920, height=1080, style={"font": "NoSuchFont"}))
@@ -176,7 +176,7 @@ def test_font_size_is_relative_to_short_side():
 
 
 def test_bundled_font_gets_css_to_ass_size_correction():
-    from clipper.captions import ass_size_factor
+    from reelcut.captions.ass import ass_size_factor
 
     # Montserrat's win ascent+descent exceed its em, so ASS must ask for a bigger size.
     assert ass_size_factor("Montserrat") > 1.05

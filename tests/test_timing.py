@@ -1,7 +1,7 @@
 import pytest
 
-from clipper.models import Word
-from clipper.timing import clean_words, words_from_segments, words_in_range
+from reelcut.models import Word
+from reelcut.speech.timing import clean_words, words_from_segments, words_in_range
 
 
 def test_words_in_range_are_shifted_to_clip_time():

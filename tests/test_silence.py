@@ -1,6 +1,6 @@
 from types import SimpleNamespace
 
-from clipper.silence import tighten
+from reelcut.media.silence import tighten
 
 
 def test_tighten_falls_back_when_command_fails(tmp_path):
@@ -80,8 +80,8 @@ def test_tighten_skips_output_when_too_little_silence_removed(tmp_path):
 
 
 def test_remap_words_through_cuts_shifts_times():
-    from clipper.models import Word
-    from clipper.silence import remap_words_through_cuts
+    from reelcut.models import Word
+    from reelcut.media.silence import remap_words_through_cuts
 
     # Kept: 0.0 -> 2.0 (from src 0.0 -> 2.0), then silence 2.0->4.0 removed,
     # then kept: 2.0 -> 5.0 (from src 4.0 -> 7.0).
@@ -109,8 +109,8 @@ def test_remap_words_through_cuts_shifts_times():
 
 
 def test_remap_words_through_cuts_drops_silent_words():
-    from clipper.models import Word
-    from clipper.silence import remap_words_through_cuts
+    from reelcut.models import Word
+    from reelcut.media.silence import remap_words_through_cuts
 
     kept_slices = [
         (0.0, 2.0, 0.0, 2.0),
@@ -127,7 +127,7 @@ def test_remap_words_through_cuts_drops_silent_words():
 
 
 def test_parse_premiere_xml(tmp_path):
-    from clipper.silence import parse_premiere_xml
+    from reelcut.media.silence import parse_premiere_xml
 
     xml_content = """<?xml version="1.0" encoding="utf-8"?>
 <xmeml version="5">
@@ -162,7 +162,7 @@ def test_parse_premiere_xml(tmp_path):
 
 
 def test_premiere_xml_ntsc_timebase(tmp_path):
-    from clipper.silence import parse_premiere_xml
+    from reelcut.media.silence import parse_premiere_xml
 
     xml = tmp_path / "t.xml"
     xml.write_text(
