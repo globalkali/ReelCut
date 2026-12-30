@@ -8,6 +8,10 @@ long video → transcript → best moments → 9:16 reframe → silences removed
 
 Cutting, reframing and captioning run on your own computer. Speech is transcribed by a cloud API (Deepgram, ElevenLabs or Groq): only the audio track is sent, as a small compressed MP3, never the video.
 
+![Project page: the best moments picked from a podcast episode, reframed to 9:16 with captions](docs/screenshots/project.jpg)
+
+![Clip editor: live caption preview and caption style gallery](docs/screenshots/editor.jpg)
+
 ## Features
 
 - **Finds the best moments.** Scores every passage for hooks, clean starts and finished endings. Can also use Gemini for a second opinion.
